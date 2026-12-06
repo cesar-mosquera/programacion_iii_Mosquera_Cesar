@@ -1,0 +1,13 @@
+console.log('Iniciando sistema fotonico..');
+try{
+    const lectura = '{"energia":}';
+    const datos = JSON.parse(lectura);
+    console.log('Datos leidos correctamente:', datos);
+} catch (error) {
+    console.error('Error al leer los datos:', error);
+} finally {
+    console.log('Finalizando sistema fotonico..');
+}
+console.log('Sistema fotonico finalizado.');
+
+
