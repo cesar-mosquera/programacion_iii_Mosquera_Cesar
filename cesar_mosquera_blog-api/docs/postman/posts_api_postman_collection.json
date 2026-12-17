@@ -1,0 +1,295 @@
+{
+  "info": {
+    "_postman_id": "c3d4e5f6-a7b8-4c9d-0e1f-2a3b4c5d6e7f",
+    "name": "API Posts",
+    "description": "Colección de pruebas para el módulo de posts. Utiliza la variable {{baseurl}} (y {{postId}}, {{categoryId}}, {{authorId}} para las peticiones por ID).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseurl",
+      "value": "http://localhost:3000/api",
+      "type": "string"
+    },
+    {
+      "key": "postId",
+      "value": "PEGA-AQUI-EL-ID",
+      "type": "string"
+    },
+    {
+      "key": "categoryId",
+      "value": "PEGA-AQUI-EL-ID-DE-CATEGORIA",
+      "type": "string"
+    },
+    {
+      "key": "otherCategoryId",
+      "value": "OTRO-ID-DE-CATEGORIA",
+      "type": "string"
+    },
+    {
+      "key": "authorId",
+      "value": "PEGA-AQUI-EL-ID-DE-USUARIO",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "posts",
+      "item": [
+        {
+          "name": "1. Crear un post (usa un categoryId y un authorId reales)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// Guardar automáticamente el id en la variable postId",
+                  "const res = pm.response.json();",
+                  "if (res && res.id) {",
+                  "    pm.collectionVariables.set('postId', res.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Introducción a NestJS\",\n  \"content\": \"Contenido del artículo de prueba.\",\n  \"categoryId\": \"{{categoryId}}\",\n  \"authorId\": \"{{authorId}}\",\n  \"published\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseurl}}/posts",
+              "host": [
+                "{{baseurl}}"
+              ],
+              "path": [
+                "posts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "2. Mismo título otra vez — el slug se autoincrementa",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Introducción a NestJS\",\n  \"content\": \"Otro contenido distinto aqui.\",\n  \"categoryId\": \"{{categoryId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseurl}}/posts",
+              "host": [
+                "{{baseurl}}"
+              ],
+              "path": [
+                "posts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "3. Categoría inexistente — 404",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Un titulo cualquiera\",\n  \"content\": \"Contenido suficientemente largo\",\n  \"categoryId\": \"00000000-0000-4000-8000-000000000000\"\n}"
+            },
+            "url": {
+              "raw": "{{baseurl}}/posts",
+              "host": [
+                "{{baseurl}}"
+              ],
+              "path": [
+                "posts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "4. categoryId que no es UUID — 400",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Un titulo\",\n  \"content\": \"Contenido largo aqui\",\n  \"categoryId\": \"abc\"\n}"
+            },
+            "url": {
+              "raw": "{{baseurl}}/posts",
+              "host": [
+                "{{baseurl}}"
+              ],
+              "path": [
+                "posts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "5. Enviar un slug — 400 por forbidNonWhitelisted",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Un titulo\",\n  \"content\": \"Contenido largo aqui\",\n  \"categoryId\": \"{{categoryId}}\",\n  \"slug\": \"lo-pongo-yo\"\n}"
+            },
+            "url": {
+              "raw": "{{baseurl}}/posts",
+              "host": [
+                "{{baseurl}}"
+              ],
+              "path": [
+                "posts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "6. Listar — cada post trae su categoría y su autor anidados",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseurl}}/posts",
+              "host": [
+                "{{baseurl}}"
+              ],
+              "path": [
+                "posts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "7. Por slug",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseurl}}/posts/slug/introduccion-a-nestjs",
+              "host": [
+                "{{baseurl}}"
+              ],
+              "path": [
+                "posts",
+                "slug",
+                "introduccion-a-nestjs"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "8. Cambiar de categoría",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categoryId\": \"{{otherCategoryId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseurl}}/posts/{{postId}}",
+              "host": [
+                "{{baseurl}}"
+              ],
+              "path": [
+                "posts",
+                "{{postId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "9. Publicar",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"published\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseurl}}/posts/{{postId}}",
+              "host": [
+                "{{baseurl}}"
+              ],
+              "path": [
+                "posts",
+                "{{postId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "10. Intentar borrar la categoría del post — 409 (página 5)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseurl}}/categories/{{categoryId}}",
+              "host": [
+                "{{baseurl}}"
+              ],
+              "path": [
+                "categories",
+                "{{categoryId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
