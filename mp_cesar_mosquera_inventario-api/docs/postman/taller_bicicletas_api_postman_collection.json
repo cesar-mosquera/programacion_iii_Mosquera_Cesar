@@ -1,0 +1,96 @@
+{
+  "info": {
+    "name": "API Taller de Bicicletas - Inventario",
+    "description": "CRUD de usuarios, categorías, repuestos y órdenes de reparación",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000/api" }
+  ],
+  "item": [
+    {
+      "name": "users",
+      "item": [
+        {
+          "name": "Crear usuario",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"mecanico1\",\n  \"email\": \"mecanico1@taller.com\",\n  \"password\": \"password123\",\n  \"role\": \"mecanico\"\n}"
+            },
+            "url": "{{baseUrl}}/users"
+          }
+        },
+        { "name": "Listar usuarios", "request": { "method": "GET", "url": "{{baseUrl}}/users" } },
+        { "name": "Obtener usuario", "request": { "method": "GET", "url": "{{baseUrl}}/users/{{id}}" } },
+        { "name": "Actualizar usuario", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"isActive\": true\n}" }, "url": "{{baseUrl}}/users/{{id}}" } },
+        { "name": "Desactivar usuario", "request": { "method": "PATCH", "url": "{{baseUrl}}/users/{{id}}/desactivar" } },
+        { "name": "Eliminar usuario", "request": { "method": "DELETE", "url": "{{baseUrl}}/users/{{id}}" } }
+      ]
+    },
+    {
+      "name": "categories",
+      "item": [
+        {
+          "name": "Crear categoría",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Frenos y Suspensión\",\n  \"description\": \"Pastillas, discos, calipers y amortiguadores\"\n}" },
+            "url": "{{baseUrl}}/categories"
+          }
+        },
+        { "name": "Listar categorías", "request": { "method": "GET", "url": "{{baseUrl}}/categories" } },
+        { "name": "Buscar por slug", "request": { "method": "GET", "url": "{{baseUrl}}/categories/slug/frenos-y-suspension" } },
+        { "name": "Obtener categoría", "request": { "method": "GET", "url": "{{baseUrl}}/categories/{{id}}" } },
+        { "name": "Actualizar categoría", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"isActive\": false\n}" }, "url": "{{baseUrl}}/categories/{{id}}" } },
+        { "name": "Eliminar categoría", "request": { "method": "DELETE", "url": "{{baseUrl}}/categories/{{id}}" } }
+      ]
+    },
+    {
+      "name": "parts",
+      "item": [
+        {
+          "name": "Crear repuesto",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Pastillas de freno Shimano\",\n  \"sku\": \"FRN-001\",\n  \"precio\": 25.5,\n  \"stock\": 10,\n  \"stockMinimo\": 3,\n  \"categoryId\": \"{{categoryId}}\"\n}" },
+            "url": "{{baseUrl}}/parts"
+          }
+        },
+        { "name": "Listar repuestos", "request": { "method": "GET", "url": "{{baseUrl}}/parts" } },
+        { "name": "Repuestos con stock bajo", "request": { "method": "GET", "url": "{{baseUrl}}/parts/stock-bajo" } },
+        { "name": "Buscar por slug", "request": { "method": "GET", "url": "{{baseUrl}}/parts/slug/pastillas-de-freno-shimano" } },
+        { "name": "Buscar por SKU", "request": { "method": "GET", "url": "{{baseUrl}}/parts/sku/FRN-001" } },
+        { "name": "Obtener repuesto", "request": { "method": "GET", "url": "{{baseUrl}}/parts/{{id}}" } },
+        { "name": "Actualizar repuesto", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"precio\": 27.0\n}" }, "url": "{{baseUrl}}/parts/{{id}}" } },
+        { "name": "Ajustar stock", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"cantidad\": 5\n}" }, "url": "{{baseUrl}}/parts/{{id}}/stock" } },
+        { "name": "Desactivar repuesto", "request": { "method": "PATCH", "url": "{{baseUrl}}/parts/{{id}}/desactivar" } },
+        { "name": "Eliminar repuesto", "request": { "method": "DELETE", "url": "{{baseUrl}}/parts/{{id}}" } }
+      ]
+    },
+    {
+      "name": "work-orders",
+      "item": [
+        {
+          "name": "Crear orden de reparación",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"clientName\": \"Ana Pérez\",\n  \"clientPhone\": \"3001234567\",\n  \"bikeBrand\": \"Shimano\",\n  \"bikeModel\": \"MTB 26\",\n  \"description\": \"Cambio de pastillas y ajuste de frenos\",\n  \"mechanicId\": \"{{userId}}\",\n  \"items\": [{ \"partId\": \"{{partId}}\", \"cantidad\": 1 }]\n}" },
+            "url": "{{baseUrl}}/work-orders"
+          }
+        },
+        { "name": "Listar órdenes", "request": { "method": "GET", "url": "{{baseUrl}}/work-orders" } },
+        { "name": "Buscar por código", "request": { "method": "GET", "url": "{{baseUrl}}/work-orders/code/{{code}}" } },
+        { "name": "Obtener orden", "request": { "method": "GET", "url": "{{baseUrl}}/work-orders/{{id}}" } },
+        { "name": "Actualizar orden", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"description\": \"Se reemplazó cámara\"\n}" }, "url": "{{baseUrl}}/work-orders/{{id}}" } },
+        { "name": "Cambiar estado", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"status\": \"finalizada\"\n}" }, "url": "{{baseUrl}}/work-orders/{{id}}/estado" } },
+        { "name": "Eliminar orden", "request": { "method": "DELETE", "url": "{{baseUrl}}/work-orders/{{id}}" } }
+      ]
+    }
+  ]
+}
